@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scream Discplay Sonido | @scream_sound_systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0b0c10;
+            --card-bg: #161822;
+            --card-hover: #1f2230;
+            --text-main: #ffffff;
+            --text-muted: #a8b0c0;
+            --accent-blue: #4c6ef5;
+            --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(220, 39, 67, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(76, 110, 245, 0.12) 0%, transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2.5rem 1.25rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Avatar con anillo estilo Instagram */
+        .avatar-ring {
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            padding: 4px;
+            background: var(--ig-gradient);
+            margin-bottom: 1.1rem;
+            box-shadow: 0 0 25px rgba(220, 39, 67, 0.35);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar-ring:hover {
+            transform: scale(1.04);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #000;
+            border: 3px solid var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.25rem;
+        }
+
+        .handle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .handle i {
+            color: #e6683c;
+        }
+
+        .bio {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #d1d5db;
+            margin-bottom: 1.75rem;
+            padding: 0 0.5rem;
+        }
+
+        /* Tarjetas de servicios rápidos (botones interactivos a WhatsApp) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.65rem;
+            width: 100%;
+            margin-bottom: 1.75rem;
+        }
+
+        .service-badge {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 0.75rem 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #e5e7eb;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+
+        .service-badge:hover {
+            background: rgba(76, 110, 245, 0.14);
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .service-badge i {
+            font-size: 1.15rem;
+            color: var(--accent-blue);
+        }
+
+        /* Lista de botones principales */
+        .links-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn:hover {
+            background-color: var(--card-hover);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .link-btn.primary-cta {
+            background: linear-gradient(90deg, #25d366 0%, #128c7e 100%);
+            border: none;
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.25);
+        }
+
+        .link-btn.primary-cta:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+        }
+
+        .link-btn.ig-cta {
+            background: var(--ig-gradient);
+            border: none;
+        }
+
+        /* Botón TikTok en negro sólido con acento neón en ícono */
+        .link-btn.tiktok-cta {
+            background-color: #0b0c10;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+        }
+
+        .link-btn.tiktok-cta:hover {
+            background-color: #141720;
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: -2px 0 12px rgba(0, 242, 234, 0.25), 2px 0 12px rgba(255, 0, 80, 0.25);
+        }
+
+        .link-btn.tiktok-cta .fa-tiktok {
+            text-shadow: -1.5px -1.5px 0 #00f2ea, 1.5px 1.5px 0 #ff0050;
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .btn-left i {
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .btn-arrow {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Sección de cotización rápida */
+        .quote-box {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .quote-box h2 {
+            font-size: 0.95rem;
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+        }
+
+        .quote-box h2 i {
+            color: #f09433;
+        }
+
+        .form-group {
+            margin-bottom: 0.75rem;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #0f1118;
+            color: #fff;
+            font-size: 0.88rem;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .send-quote-btn {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 10px;
+            background: var(--accent-blue);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .send-quote-btn:hover {
+            background: #3b5bdb;
+        }
+
+        footer {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <!-- Foto de Perfil / Logo -->
+        <div class="avatar-ring">
+            <div class="avatar-inner">
+                <img src="https://instagram.fmyc5-1.fna.fbcdn.net/v/t51.2885-19/395842341_679137407499468_2244523766190147711_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=GCUTmBfMfO3-q2kCAH_Iry15JiYfbkULAAAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45NTguQzMifQ%3D%3D&_nc_ohc=Takck8zGmboQ7kNvwFblsRL&_nc_oc=AdrMqreIK4PSaziuMWKkLaE7URRbPGpQE0BRuNTXOWdSyhkU14Yl-1_KVGyrZ_L8e0w&_nc_zt=24&_nc_ht=instagram.fmyc5-1.fna&_nc_ss=7bbaf&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQUXEheLNcG7EgyNxITJflV_7nItmJZuuDC8XFyrOszhKA&oe=6B14D59D" alt="Scream Discplay Sonido" style="width:110%; height:110%; object-fit:cover;">
+            </div>
+        </div>
+
+        <!-- Nombre y Usuario -->
+        <h1>Scream Discplay Sonido</h1>
+        <div class="handle">
+            <i class="fa-brands fa-instagram"></i> @scream_sound_systems
+        </div>
+
+        <!-- Biografía -->
+        <p class="bio">
+            Venta, reparación y arrendamiento de equipos estereofónicos. Alquiler de sonido profesional e iluminación para todo tipo de eventos.
+        </p>
+
+        <!-- Pilares de servicio con mensaje predeterminado a WhatsApp -->
+        <div class="services-grid">
+            <a href="https://wa.me/584145935158?text=hola%20Scream%20Discplay%20Sonido%20%2C%20estoy%20interesado%20en%20saber%20el%20costo%20del%20alquiler%20el%20sonido" target="_blank" class="service-badge">
+                <i class="fa-solid fa-volume-high"></i>
+                <span>Alquiler Pro</span>
+            </a>
+            <a href="https://wa.me/584145935158?text=hola%20Scream%20Discplay%20Sonido%20%2C%20quiero%20saber%20informacion%20sobre%20las%20repaciones" target="_blank" class="service-badge">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>Reparación</span>
+            </a>
+            <a href="https://wa.me/584145935158?text=hola%20Scream%20Discplay%20Sonido%20%2C%20tengo%20una%20consulta%20sobre%20un%20equipo%20y%20el%20costo" target="_blank" class="service-badge">
+                <i class="fa-solid fa-tags"></i>
+                <span>Venta Equipos</span>
+            </a>
+        </div>
+
+        <!-- Botones de Enlace -->
+        <div class="links-list">
+            <a href="https://wa.me/584145935158?text=Hola%20Scream%20Discplay%20Sonido%20%2C%20estoy%20interesado%20saber%20informacion%20sobre%20su%20servicios%20y%20costo%20del%20mismo%20." target="_blank" class="link-btn primary-cta">
+                <span class="btn-left">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Cotizar Evento por WhatsApp</span>
+                </span>
+                <i class="fa-solid fa-chevron-right btn-arrow"></i>
+            </a>
+
+            <a href="https://instagram.com/scream_sound_systems" target="_blank" class="link-btn ig-cta">
+                <span class="btn-left">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Síguenos en Instagram</span>
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@scream_sound_systems" target="_blank" class="link-btn tiktok-cta">
+                <span class="btn-left">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>Síguenos en TikTok</span>
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+            </a>
+
+            <a href="https://wa.me/584145935158?text=Hola%20Scream%20Discplay%20Sonido%20%2C%20estoy%20interesado%20saber%20informacion%20sobre%20su%20servicios%20y%20costo%20del%20mismo%20." target="_blank" class="link-btn">
+                <span class="btn-left">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Servicio Técnico y Equipos</span>
+                </span>
+                <i class="fa-solid fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+        <!-- Mini Formulario de Cotización Directa a WhatsApp -->
+        <section class="quote-box">
+            <h2><i class="fa-solid fa-bolt"></i> Solicitud Rápida</h2>
+            <div class="form-group">
+                <select id="servicio">
+                    <option value="Alquiler de Sonido para Evento">Alquiler de Sonido para Evento</option>
+                    <option value="Arrendamiento de Equipos Estereofónicos">Arrendamiento de Equipos Estereofónicos</option>
+                    <option value="Reparación / Servicio Técnico">Reparación / Servicio Técnico</option>
+                    <option value="Compra de Equipos">Compra de Equipos</option>
+                    <option value="Montaje Especial / Iluminación y DJ">Montaje Especial / Iluminación y DJ</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="text" id="detalle" value="Hola Scream Discplay Sonido, necesito cotizar sonido e iluminación para una reunión el sábado en la tarde, ¿qué paquetes tienen disponibles?">
+            </div>
+            <button class="send-quote-btn" onclick="enviarWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> Enviar Consulta
+            </button>
+        </section>
+
+        <footer>
+            © 2026 Scream Discplay Sonido • Todos los derechos reservados
+        </footer>
+    </main>
+
+    <script>
+        const TELEFONO_WHATSAPP = "584145935158";
+
+        function enviarWhatsApp() {
+            const servicio = document.getElementById('servicio').value;
+            const detalle = document.getElementById('detalle').value.trim();
+            
+            let mensaje = `Hola *Scream Discplay Sonido*, quiero hacer una solicitud rápida:\n• *Servicio:* ${servicio}`;
+            if (detalle) {
+                mensaje += `\n• *Mensaje:* ${detalle}`;
+            }
+
+            const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
