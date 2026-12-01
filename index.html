@@ -322,15 +322,15 @@
 
         <!-- Pilares de servicio con mensaje predeterminado a WhatsApp -->
         <div class="services-grid">
-            <a href="https://wa.me/584145935158?text=hola%20Scream%20Discplay%20Sonido%20%2C%20estoy%20interesado%20en%20saber%20el%20costo%20del%20alquiler%20el%20sonido" target="_blank" class="service-badge">
+            <a href="https://wa.me/584145935158?text=Hola%2C%20Scream%20Discplay%20Sonido.%20Estoy%20interesado%20en%20saber%20el%20costo%20del%20alquiler%20de%20sonido." target="_blank" class="service-badge">
                 <i class="fa-solid fa-volume-high"></i>
                 <span>Alquiler Pro</span>
             </a>
-            <a href="https://wa.me/584145935158?text=hola%20Scream%20Discplay%20Sonido%20%2C%20quiero%20saber%20informacion%20sobre%20las%20repaciones" target="_blank" class="service-badge">
+            <a href="https://wa.me/584145935158?text=Hola%2C%20Scream%20Discplay%20Sonido.%20Quiero%20saber%20informaci%C3%B3n%20sobre%20las%20reparaciones." target="_blank" class="service-badge">
                 <i class="fa-solid fa-screwdriver-wrench"></i>
                 <span>Reparación</span>
             </a>
-            <a href="https://wa.me/584145935158?text=hola%20Scream%20Discplay%20Sonido%20%2C%20tengo%20una%20consulta%20sobre%20un%20equipo%20y%20el%20costo" target="_blank" class="service-badge">
+            <a href="https://wa.me/584145935158?text=Hola%2C%20Scream%20Discplay%20Sonido.%20Tengo%20una%20consulta%20sobre%20un%20equipo%20y%20su%20costo." target="_blank" class="service-badge">
                 <i class="fa-solid fa-tags"></i>
                 <span>Venta Equipos</span>
             </a>
@@ -338,7 +338,7 @@
 
         <!-- Botones de Enlace -->
         <div class="links-list">
-            <a href="https://wa.me/584145935158?text=Hola%20Scream%20Discplay%20Sonido%20%2C%20estoy%20interesado%20saber%20informacion%20sobre%20su%20servicios%20y%20costo%20del%20mismo%20." target="_blank" class="link-btn primary-cta">
+            <a href="https://wa.me/584145935158?text=Hola%2C%20Scream%20Discplay%20Sonido.%20Estoy%20interesado%20en%20saber%20informaci%C3%B3n%20sobre%20sus%20servicios%20y%20costos." target="_blank" class="link-btn primary-cta">
                 <span class="btn-left">
                     <i class="fa-brands fa-whatsapp"></i>
                     <span>Cotizar Evento por WhatsApp</span>
@@ -362,7 +362,7 @@
                 <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
             </a>
 
-            <a href="https://wa.me/584145935158?text=Hola%20Scream%20Discplay%20Sonido%20%2C%20estoy%20interesado%20saber%20informacion%20sobre%20su%20servicios%20y%20costo%20del%20mismo%20." target="_blank" class="link-btn">
+            <a href="https://wa.me/584145935158?text=Hola%2C%20Scream%20Discplay%20Sonido.%20Estoy%20interesado%20en%20saber%20informaci%C3%B3n%20sobre%20sus%20servicios%20y%20costos." target="_blank" class="link-btn">
                 <span class="btn-left">
                     <i class="fa-solid fa-sliders"></i>
                     <span>Servicio Técnico y Equipos</span>
@@ -384,7 +384,7 @@
                 </select>
             </div>
             <div class="form-group">
-                <input type="text" id="detalle" value="Hola Scream Discplay Sonido, necesito cotizar sonido e iluminación para una reunión el sábado en la tarde, ¿qué paquetes tienen disponibles?">
+                <input type="text" id="detalle" value="Hola, Scream Discplay Sonido. Necesito cotizar sonido e iluminación para una reunión el sábado en la tarde. ¿Qué paquetes tienen disponibles?">
             </div>
             <button class="send-quote-btn" onclick="enviarWhatsApp()">
                 <i class="fa-brands fa-whatsapp"></i> Enviar Consulta
@@ -403,7 +403,7 @@
             const servicio = document.getElementById('servicio').value;
             const detalle = document.getElementById('detalle').value.trim();
             
-            let mensaje = `Hola *Scream Discplay Sonido*, quiero hacer una solicitud rápida:\n• *Servicio:* ${servicio}`;
+            let mensaje = `Hola, *Scream Discplay Sonido*. Quiero hacer una solicitud rápida:\n• *Servicio:* ${servicio}`;
             if (detalle) {
                 mensaje += `\n• *Mensaje:* ${detalle}`;
             }
