@@ -383,9 +383,6 @@
                     <option value="Montaje Especial / Iluminación y DJ">Montaje Especial / Iluminación y DJ</option>
                 </select>
             </div>
-            <div class="form-group">
-                <input type="text" id="detalle" value="Hola, Scream Discplay Sonido. Necesito cotizar sonido e iluminación para una reunión el sábado en la tarde. ¿Qué paquetes tienen disponibles?">
-            </div>
             <button class="send-quote-btn" onclick="enviarWhatsApp()">
                 <i class="fa-brands fa-whatsapp"></i> Enviar Consulta
             </button>
@@ -401,12 +398,7 @@
 
         function enviarWhatsApp() {
             const servicio = document.getElementById('servicio').value;
-            const detalle = document.getElementById('detalle').value.trim();
-            
-            let mensaje = `Hola, *Scream Discplay Sonido*. Quiero hacer una solicitud rápida:\n• *Servicio:* ${servicio}`;
-            if (detalle) {
-                mensaje += `\n• *Mensaje:* ${detalle}`;
-            }
+            const mensaje = `Hola, *Scream Discplay Sonido*. Quiero hacer una solicitud rápida:\n• *Servicio:* ${servicio}`;
 
             const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
             window.open(url, '_blank');
